@@ -1,3 +1,8 @@
+## 0.3.0
+
+- Built on the `material_ui` package instead of `package:flutter/material.dart`, which Flutter 3.47 deprecated. `PeepTheme` is now a `material_ui` `ThemeExtension`, so add it to a `material_ui` `ThemeData`. Apps still on `package:flutter/material.dart` should stay on 0.2.x.
+- Needs Flutter 3.47 or later.
+
 ## 0.2.3
 
 - `AvatarLook.decode` no longer throws a `RangeError` on a malformed code (such as one read back from storage); out-of-range parts wrap round instead. Valid codes decode exactly as before.

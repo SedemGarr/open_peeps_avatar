@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:open_peeps_avatar/src/theme.dart';
 import 'package:open_peeps_avatar/src/widgets/peep_card.dart';
 import 'package:open_peeps_avatar/src/widgets/peep_sticker.dart';

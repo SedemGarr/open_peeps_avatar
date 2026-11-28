@@ -1,6 +1,6 @@
 name: open_peeps_avatar
 description: Customisable Open Peeps avatars for Flutter games, with a one-int encoding, full-body poses and a themeable avatar editor.
-version: 0.2.3
+version: 0.3.0
 homepage: https://github.com/SedemGarr/open_peeps_avatar
 repository: https://github.com/SedemGarr/open_peeps_avatar
 issue_tracker: https://github.com/SedemGarr/open_peeps_avatar/issues
@@ -11,13 +11,14 @@ topics:
   - svg
 
 environment:
-  sdk: ^3.10.1
-  flutter: '>=3.38.0'
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'
 
 dependencies:
   flutter:
     sdk: flutter
   flutter_svg: ^2.2.4
+  material_ui: ^1.4.0
 
 dev_dependencies:
   flutter_test:

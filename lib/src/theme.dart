@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:open_peeps_avatar/src/avatar_look.dart';
 
 /// Colours and timing for avatar widgets. Add it to `ThemeData.extensions`
