@@ -25,7 +25,8 @@ class PeepStudioStrings {
   final String classic;
   final String plain;
 
-  /// Shown when a locked item is tapped and no `onLockedTap` is given.
+  /// Shown when a locked item is tapped and no `PeepStudio.lockedMessage`
+  /// is given.
   final String locked;
 
   const PeepStudioStrings({

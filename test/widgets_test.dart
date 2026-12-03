@@ -293,4 +293,142 @@ void main() {
     expect(png!.sublist(0, 4), [0x89, 0x50, 0x4E, 0x47]);
     expect(() => PeepCaptureController().toImage(), throwsStateError);
   });
+
+  group('studio', () {
+    const strings = PeepStudioStrings();
+
+    Future<void> open(
+      WidgetTester tester,
+      PeepStudio studio, {
+      ThemeData? theme,
+    }) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: theme,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () =>
+                    showPeepStudio(context: context, studio: studio),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> showTab(WidgetTester tester, String label) async {
+      await tester.dragUntilVisible(
+        find.text(label),
+        find.byWidgetPredicate(
+          (w) => w is ListView && w.scrollDirection == Axis.horizontal,
+        ),
+        const Offset(-200, 0),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+    }
+
+    Finder tiles() => find.descendant(
+      of: find.byType(SliverGrid),
+      matching: find.byWidgetPredicate(
+        (w) => w is Semantics && w.properties.button == true,
+      ),
+    );
+
+    ChoiceChip chip(WidgetTester tester, String label) => tester.widget(
+      find.ancestor(of: find.text(label), matching: find.byType(ChoiceChip)),
+    );
+
+    tearDown(() => AvatarUnlocks.configure(AvatarUnlockRules.none));
+
+    testWidgets('a locked item shows its hint inside the studio', (
+      tester,
+    ) async {
+      AvatarUnlocks.configure(const AvatarUnlockRules(inks: {1: 99}));
+      final tapped = <int>[];
+      await open(
+        tester,
+        PeepStudio(
+          initial: _code,
+          onClose: (_) {},
+          onLockedTap: (part, badge) => tapped.add(badge),
+          lockedMessage: (part, badge) => 'Earn badge $badge',
+        ),
+      );
+      await showTab(tester, strings.ink);
+      await tester.tap(tiles().at(1));
+      await tester.pumpAndSettle();
+
+      expect(tapped, [99]);
+      // Part of the studio's own route, so drawn above its sheet.
+      expect(
+        find.descendant(
+          of: find.byType(PeepStudio),
+          matching: find.text('Earn badge 99'),
+        ),
+        findsOneWidget,
+      );
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpAndSettle();
+      expect(find.text('Earn badge 99'), findsNothing);
+    });
+
+    testWidgets('re-picking the current outfit shows the sticker at once', (
+      tester,
+    ) async {
+      await open(tester, PeepStudio(initial: _code, onClose: (_) {}));
+      await tester.tap(find.text(strings.fullBody));
+      await tester.pumpAndSettle();
+      expect(chip(tester, strings.fullBody).selected, isTrue);
+
+      await showTab(tester, strings.outfit);
+      final current = AvatarLook.decode(_code).outfit;
+      await tester.tap(tiles().at(current));
+      await tester.pumpAndSettle();
+
+      // The chips and the preview agree straight away, rather than the
+      // preview switching later on an unrelated rebuild.
+      expect(chip(tester, strings.sticker).selected, isTrue);
+      expect(chip(tester, strings.fullBody).selected, isFalse);
+      expect(find.byType(PeepCard), findsNothing);
+    });
+
+    testWidgets('dark-theme thumbnails use an ink that reads on the tiles', (
+      tester,
+    ) async {
+      final dark = ThemeData(brightness: Brightness.dark);
+      await open(
+        tester,
+        // Black ink (option 0) on a dark card.
+        PeepStudio(
+          initial: AvatarLook.decode(_code).copyWith(ink: 0).encode(),
+          onClose: (_) {},
+        ),
+        theme: dark,
+      );
+      await showTab(tester, strings.face);
+      final card = PeepTheme.fromColorScheme(dark.colorScheme).card;
+      final images = find.descendant(
+        of: find.byType(SliverGrid),
+        matching: find.byType(PeepImage),
+      );
+      expect(images, findsWidgets);
+      for (final image in images.evaluate()) {
+        final ink = (image.widget as PeepImage).colors!.ink!;
+        expect(PeepTheme.contrast(ink, card), greaterThanOrEqualTo(3));
+      }
+    });
+  });
+
+  test('contrast is the WCAG ratio', () {
+    const black = Color(0xFF000000), white = Color(0xFFFFFFFF);
+    expect(PeepTheme.contrast(black, white), closeTo(21, 0.01));
+    expect(PeepTheme.contrast(white, black), closeTo(21, 0.01));
+    expect(PeepTheme.contrast(black, black), 1);
+  });
 }

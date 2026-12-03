@@ -36,8 +36,10 @@ abstract class PeepSerializer {
     // throwing. Valid codes are unaffected.
     final head = Head.atoms[headIndex % Head.atoms.length];
     final face = Face.atoms[faceIndex % Face.atoms.length];
-    final facialHair = FacialHair.atoms[facialHairIndex % FacialHair.atoms.length];
-    final accessory = Accessories.atoms[accessoryIndex % Accessories.atoms.length];
+    final facialHair =
+        FacialHair.atoms[facialHairIndex % FacialHair.atoms.length];
+    final accessory =
+        Accessories.atoms[accessoryIndex % Accessories.atoms.length];
 
     return Peep(
       head: head,

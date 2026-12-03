@@ -85,7 +85,7 @@ AvatarUnlocks.configure(const AvatarUnlockRules(
 ));
 ```
 
-Then give the studio `earned: {...badge ids}` and `onLockedTap`.
+Then give the studio `earned: {...badge ids}`. Tapping a locked item shows a hint inside the studio; `lockedMessage` sets its text (say, which badge unlocks it) and `onLockedTap` lets you log the tap.
 
 "Picked for you" outfits and poses (option 0) only come from free items, so changing the rules changes how those looks render. Keep the rules stable once players have saved avatars.
 

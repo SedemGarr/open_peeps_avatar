@@ -1,3 +1,11 @@
+## 0.4.0
+
+- Tapping a locked item now shows the hint inside the studio, above its sheet or dialog. It used to go to the app's `ScaffoldMessenger`, whose snackbars sit underneath, so nobody saw it.
+- New `PeepStudio.lockedMessage` sets the hint's text per item. **Behaviour change:** `onLockedTap` no longer replaces the hint; it's now only a notification (for analytics, say). If you showed your own message from it, move the text to `lockedMessage`.
+- Picking the outfit or pose that's already selected no longer leaves the preview to switch between sticker and full body by itself at the next rebuild.
+- Option thumbnails stay visible on dark themes: when the look's pen colour has too little contrast with the tile (black ink on a dark card), they're drawn in a readable ink instead. The "Auto", "Classic" and "Plain" labels pick a readable colour too.
+- New `PeepTheme.contrast(a, b)`: the WCAG contrast ratio of two colours.
+
 ## 0.3.0
 
 - Built on the `material_ui` package instead of `package:flutter/material.dart`, which Flutter 3.47 deprecated. `PeepTheme` is now a `material_ui` `ThemeExtension`, so add it to a `material_ui` `ThemeData`. Apps still on `package:flutter/material.dart` should stay on 0.2.x.

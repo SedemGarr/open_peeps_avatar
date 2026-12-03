@@ -74,6 +74,12 @@ class PeepTheme extends ThemeExtension<PeepTheme> {
   static const Color _darkInk = Color(0xFF1A1A1A);
   static const Color _lightInk = Color(0xFFFFFBF2);
 
+  /// The WCAG contrast ratio of [a] and [b], from 1 (none) to 21.
+  static double contrast(Color a, Color b) {
+    final la = a.computeLuminance(), lb = b.computeLuminance();
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05);
+  }
+
   /// Whichever ink contrasts more with [background].
   static Color inkOn(Color background) {
     final l = background.computeLuminance();
